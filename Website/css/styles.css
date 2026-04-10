@@ -1,0 +1,138 @@
+/* Reset CSS */
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Ensures padding/margin don't break layouts */
+}
+
+/* Global Styles */
+body{
+    font-family: 'Arial', sans-serif; /* Web-safe font */
+    line-height: 1.6; /* improves readability */
+    color: #333; /* Dark gray text */
+    background-color: #f4f4f4; /* Light gray background */
+}
+
+a {
+    text-decoration: none; /* Remove default underline from links */
+    color: #333;
+}
+
+/* Container to center content */
+.container {
+    max-width: 1200px; /* Limits content width on larger screens */
+    margin: 0 auto; /* Centers content horizontally */
+    padding: 0 20px; /* Adds space on left/right for small screens */
+}
+
+/* Responsive Design: Mobile-first approach */
+@media (max-width: 768px) {
+    /* Styles for screens smaller than 768px (e.g., phones) */
+    logo h1 {
+        font-size: 1.5rem; /* smaller logo text on mobile */
+    }
+}
+
+
+/* Header Styles */
+header {
+    background: #35424a; /* Dark blue-gray background */
+    color: white;
+    padding: 1rem 0; /* Vertical padding */
+}
+
+/* Navigation Menu */
+nav ul {
+    list-style: none; /* Remove bullet points */
+    display: flex; /* Arrange links horizontally (flexbox) */
+    gap: 2rem; /* Space between links */
+}
+
+nav a {
+    color: white;
+    font-weight: bold;
+    padding: 0.5rem 0; /* Vertical padding for hover effect */
+}
+
+/* Highlight active page */
+nav a.active {
+    border-bottom: 3px solid #e8491d; /* Orange underline */
+}
+
+nav a:hover {
+    color: #e8491d; /* Orange color on hover */
+}
+
+/* Responsive Navigation (Mobile) */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column; /* Stacks links vertically on mobile */
+        gap: 1rem;
+        text-align: center;
+    }
+}
+
+
+/* Hero Section */
+.hero {
+    /*background: url() no-repeat center center/cover;*/ /* Full-width background image */
+    background: lightblue;
+    color: white;
+    text-align: center;
+    padding: 5rem 0;
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.btn {
+    display: inline-block;
+    background: #e9401d;
+    color: white;
+    padding: 0.7rem 2rem;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.btn:hover {
+    background: #d44115;
+}
+
+/* Showcase Section */
+.showcase {
+    background: lightgray;
+    color: white;
+    text-align: left;
+    /*padding: 2rem 0;*/
+}
+
+
+
+
+/* Service Cards */  
+.services {  
+    padding: 3rem 0;  
+}  
+
+.service-cards {  
+    display: grid;  
+    grid-template-columns: repeat(3, 1fr); /* 3 columns */  
+    gap: 2rem;  
+}  
+
+.card {  
+    background: white;  
+    padding: 2rem;  
+    border-radius: 5px;  
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Subtle shadow */  
+}  
+
+/* Responsive Cards (Mobile) */  
+@media (max-width: 768px) {  
+    .service-cards {  
+        grid-template-columns: 1fr; /* 1 column on mobile */  
+    }  
+}  
