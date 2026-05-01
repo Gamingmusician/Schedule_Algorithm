@@ -8,3 +8,6 @@ This is a program in which you may add classes and sections to get schedules bas
 
 # Setup
 Virtual env
+To activate the virtual environment, be at the root folder and run the following command (powershell):
+  .\app\.venv\Scripts\Activate.ps1
+

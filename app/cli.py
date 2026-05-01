@@ -3,49 +3,31 @@ Schedule Algorithm
 By: _____
 
 
-
-
 This program is designed to assist college students in scheduling a class schedule with a ranking.
-
 
 The user inputs the classes that they'd like to schedule, along with their sections.
 The user inputs all of the sections' information, such as time and location.
 
-
 Once all info is input, the user provides their preference, such as professors and times.
-
 
 With all of this information, the user can have all schedules generated.
 With preferences set, the schedules will be ranked based on how well they fulfill the preferences.
 """
 
-from __future__ import annotations  # Allows forward references in type hints
-
-
-
+from __future__ import annotations
 from typing import List, Sequence, Optional, Tuple, Any, Dict
+
 import re
-
-
 import sqlite3
 import os
-
-
-
-
-
 
 
 
 # = = = = = Data = = = = =
 class Course:
     """
-    Stores information for a course.
-    Info:
-        title
-        id
-    Data:
-        periods (Period)
+    Stores information for a Course.
+    Stores Periods within Course.
     """
     def __init__(
         self,
@@ -58,26 +40,18 @@ class Course:
         self.periods: List['Period'] = []
         self.db_id = db_id
 
-
     def add_period(self, period: 'Period') -> None:
         self.periods.append(period)
-        period.parent_course = self  # Set parent reference
-
+        period.parent_course = self
 
     def __repr__(self):
         return f"Course(title={self.title!r}, course_id={self.course_id!r}, periods={len(self.periods)})"
 
 
-
-
 class Period:
     """
     Stores a course's periods and each period's times.
-    Info:
-        period_id
-        parent_course (reference to parent Course)
-    Data:
-        times (Time)
+    Stores Times within Period.
     """
     def __init__(
         self,
@@ -87,29 +61,18 @@ class Period:
         self.period_id = period_id
         self.db_id = db_id
         self.times: List[Time] = []
-        self.parent_course: Optional[Course] = None  # Set when added to course
-
+        self.parent_course: Optional[Course] = None
 
     def add_time(self, time: Time) -> None:
         self.times.append(time)
-
 
     def __repr__(self) -> str:
         return f"Period(id={self.period_id!r}, times={len(self.times)})"
 
 
-
-
 class Time:
     """
     Stores a period's time and respective information.
-    Info:
-        days
-        time
-            start
-            end
-        location
-        instructor
     """
     def __init__(
         self,
@@ -129,7 +92,6 @@ class Time:
         self.class_type = class_type
         self.db_id = db_id
 
-
     def __repr__(self) -> str:
         #days_str = ','.join(self.days)
         #return f"Time(days=[{days_str}], {self.time_start}-{self.time_end}, loc={self.location!r})"
@@ -137,20 +99,10 @@ class Time:
         return f"Time(...{type_str})"
 
 
-
-
 class Gap:
     """
     Stores gap information between two times in a schedule.
-    Info:
-        time
-            start
-            end
-            length
-        location
-            start
-            end
-        score (user-assigned score for this gap)
+    Stores user preference score for Gap.
     """
     def __init__(
         self,
@@ -310,7 +262,7 @@ user_preferences: UserPreferences = UserPreferences()
 
 
 # DB
-DB_FILE = os.path.join(os.path.dirname(__file__), "schedule.db")
+DB_FILE = os.path.join(os.path.dirname(__file__), "schedulecli.db")
 
 
 

@@ -10,7 +10,7 @@ body{
     font-family: 'Arial', sans-serif; /* Web-safe font */
     line-height: 1.6; /* improves readability */
     color: #333; /* Dark gray text */
-    background-color: #f4f4f4; /* Light gray background */
+    background-color: rgb(0, 0, 25); 
 }
 
 a {
@@ -36,8 +36,8 @@ a {
 
 /* Header Styles */
 header {
-    background: #35424a; /* Dark blue-gray background */
-    color: white;
+    background: rgb(0, 0, 100); 
+    color: lightblue;
     padding: 1rem 0; /* Vertical padding */
 }
 
@@ -56,11 +56,11 @@ nav a {
 
 /* Highlight active page */
 nav a.active {
-    border-bottom: 3px solid #e8491d; /* Orange underline */
+    border-bottom: 3px solid lightblue; /* Underline */
 }
 
 nav a:hover {
-    color: #e8491d; /* Orange color on hover */
+    color: blue; /* Color on hover */
 }
 
 /* Responsive Navigation (Mobile) */
@@ -103,7 +103,7 @@ nav a:hover {
 
 /* Showcase Section */
 .showcase {
-    background: lightgray;
+    background: grey;
     color: white;
     text-align: left;
     /*padding: 2rem 0;*/
